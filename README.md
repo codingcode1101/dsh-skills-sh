@@ -7,7 +7,7 @@ A DeepSeek Harness (`dsh`) plugin for browsing, installing, updating, and uninst
 Run the following command to install the plugin from GitHub into your DSH profile:
 
 ```bash
-dsh plugin add github:codingcode1101/dsh-skills-sh
+dsh plugin --profile web add github:codingcode1101/dsh-skills-sh
 ```
 
 > To install into a specific profile, pass `--profile <name>`:
