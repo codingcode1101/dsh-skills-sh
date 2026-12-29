@@ -1,17 +1,22 @@
+import { SkillManager } from './core/skill-manager.js'
+import { createHostRoutes, type WebServerLike } from './host/routes.js'
+
 export interface CordisContext {
-  inject(deps: string[], callback: (ctx: CordisContext) => void): void
+  inject(deps: string[], callback: (ctx: CordisContext & { webServer: WebServerLike }) => void): void
   get<T = unknown>(key: string): T | undefined
-  webServer?: {
-    register(route: {
-      kind: 'exact'
-      path: string
-      handler: (req: unknown, res: unknown) => Promise<void> | void
-    }): void
-  }
 }
 
 export const name = 'dsh-skills-sh'
 
-export function apply(_ctx: CordisContext): void {
-  // Host routes implemented in Issue #3
+export function apply(ctx: CordisContext): void {
+  const manager = new SkillManager()
+  ctx.inject(['webServer'], (webCtx) => {
+    for (const route of createHostRoutes(manager)) {
+      webCtx.webServer.register(route)
+    }
+  })
 }
+
+export { SkillManager } from './core/skill-manager.js'
+export { SkillsShClient } from './core/skills-sh-client.js'
+export { SkillsShError } from './core/types.js'
